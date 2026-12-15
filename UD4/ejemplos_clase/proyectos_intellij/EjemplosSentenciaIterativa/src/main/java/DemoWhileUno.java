@@ -1,5 +1,5 @@
-import java.util.Scanner;
 import java.util.Random;
+import java.util.Scanner;
 
 /**
  * Clase que inclute métodos para probar la
@@ -115,7 +115,7 @@ public class DemoWhileUno {
 
     public void ejemplo05ConDoWhile() {
         int valor = -1;
-        do{
+        do {
             //Bucle interno, para controlar escribir 6 valores en cada fila antes de meter un salto de línea
             int numerosFila = 0;
             while (numerosFila < 6 && valor != 25) {
@@ -125,7 +125,7 @@ public class DemoWhileUno {
             }
             //El salto de línea
             IO.println();
-        }while (valor != 25);
+        } while (valor != 25);
     }
 
 
@@ -189,17 +189,16 @@ public class DemoWhileUno {
         int numeroActual = 1;
         int suma = 0;
         long producto = 1;
-        while(numeroActual < 101){
-            if (numeroActual % 2 == 0){
+        while (numeroActual < 101) {
+            if (numeroActual % 2 == 0) {
                 suma += numeroActual;
-            }
-            else{
+            } else {
                 producto *= numeroActual;
             }
             numeroActual++;
         }
         //Escribo con IO y foermateando con String.format. La coma escribe los separadores de miles, millones, etc...
-        IO.println(String.format("SUMA: %,d, PRODUCTO: %,d", suma, producto ));
+        IO.println(String.format("SUMA: %,d, PRODUCTO: %,d", suma, producto));
     }
 
     /**
@@ -222,7 +221,7 @@ public class DemoWhileUno {
             numeroActual++;
         }
         //Escribo con IO y foermateando con String.format. La coma escribe los separadores de miles, millones, etc...
-        IO.println(String.format("SUMA: %,d, PRODUCTO: %,d", suma, producto ));
+        IO.println(String.format("SUMA: %,d, PRODUCTO: %,d", suma, producto));
     }
 
     /**
@@ -232,20 +231,19 @@ public class DemoWhileUno {
     public void ejemplo10(int n) {
         int pares = 0, acabanEn2 = 0, sumaImpares = 0;
         int contador = 0;
-        while(contador < n){
+        while (contador < n) {
             int valor = generador.nextInt(5, 16);
             System.out.printf("Salió el %d\n", valor);
             //Cuento pares
-            if(valor % 2 == 0){
+            if (valor % 2 == 0) {
                 pares++;
-            }
-            else{
+            } else {
                 //Suma impares
                 sumaImpares += valor;
             }
 
             //Cuento los que terminan en 2
-            if(valor % 10 == 2){
+            if (valor % 10 == 2) {
                 acabanEn2++;
             }
 
@@ -260,13 +258,13 @@ public class DemoWhileUno {
      */
     public void ejemplo11(int n) {
         int tiradas = 0, sumaCaras = 0;
-        while(tiradas < n && dado.getCara() != 6){
+        while (tiradas < n && dado.getCara() != 6) {
             //Tiramos el dado y mostramos la cara
             dado.tirarDado();
             System.out.printf("Salió un %d%n", dado.getCara());
 
             //El 6 no lo sumo
-            if (dado.getCara() != 6){
+            if (dado.getCara() != 6) {
                 sumaCaras += dado.getCara();
             }
 
@@ -285,7 +283,7 @@ public class DemoWhileUno {
     public void ejemplo12() {
         char letra = '\0'; //\0 es el caracter nulo.
 
-        while (letra != 'a' && letra != 'e' && letra != 'i' && letra != 'o' && letra != 'u'){
+        while (letra != 'a' && letra != 'e' && letra != 'i' && letra != 'o' && letra != 'u') {
             System.out.print("Introduce una letra: ");
             letra = teclado.nextLine().charAt(0);
         }
@@ -297,10 +295,10 @@ public class DemoWhileUno {
     public int contarCifras(int numero) {
         int cifras = 0;
         //Para contar las cifras vamos dividiendo el numero entre 10 hasta que sea 0
-        do{
+        do {
             cifras++;
             numero /= 10;
-        }while(numero != 0);
+        } while (numero != 0);
 
 
         return cifras;
@@ -312,7 +310,7 @@ public class DemoWhileUno {
     public int inversoV1(int numero) {
         //Variable para el número resultante
         int resultado = 0;
-        while(numero != 0){
+        while (numero != 0) {
             //Extraigo el último dígito
             int digito = numero % 10;
             //Divido el número entre 10 para "desechar" el dígito extraído
@@ -331,13 +329,13 @@ public class DemoWhileUno {
     public int inversoV2(int numero) {
         int numCifras = contarCifras(numero);
         //Valor de la potencia de 10 a aplicar. Empezamos en la cantidad de cifras y vamos restando
-        int potencia10 = numCifras - 1 ;
+        int potencia10 = numCifras - 1;
         //Variable para almacenar el número resultante
         int resultado = 0;
 
-        while(numero != 0){
+        while (numero != 0) {
             int digito = numero % 10;
-            resultado = resultado + (digito * (int)Math.pow(10, potencia10));
+            resultado = resultado + (digito * (int) Math.pow(10, potencia10));
             //Avanzamos
             potencia10--;
             numero /= 10;
@@ -394,7 +392,27 @@ public class DemoWhileUno {
      * y para cada número calcular y escribir su sumatorio
      */
     public void bucleAnidado01() {
-
+        //Tenemos un Random como atributo.
+        //Cantidad de númereos generados. Empezamos en 0
+        int cantidad = 0;
+        //Hasta < 20 porque empiezo en 0. Si no, <=
+        while (cantidad < 20) {
+            //Calculamos el aleatorio e inicializamos el sumatorio a 0, para acumular sumas
+            int aleatorio = generador.nextInt(5, 11);
+            //Hago una copia del aleatorio para usar en el bucle
+            int numSumar = aleatorio;
+            int sumatorio = 0;
+            //Vamos iterando hasta que el aleatorio sea mayor que 0 (el cero no lo sumo)
+            while (numSumar > 0) {
+                sumatorio += numSumar;
+                //Variable de control d el bucle interno
+                numSumar--;
+            }
+            //Variable de control del bucle principal.
+            cantidad++;
+            //Mostramos cada sumatorio. Lo hago con formateo para que queden bien encolumnados los valores
+            IO.println(String.format("Iteración %2d: Sumatorio de %2d: %4d", cantidad, aleatorio, sumatorio));
+        }
     }
 
     /**
@@ -413,7 +431,18 @@ public class DemoWhileUno {
      * 9: * * * * * * * * *
      */
     public void bucleAnidado02() {
-
+        int cantidad = 0;
+        while (cantidad < 10) {
+            int aleatorio = generador.nextInt(5, 11);
+            System.out.printf("%2d: ", aleatorio);
+            while (aleatorio > 0) {
+                System.out.print(ASTERISCO);
+                aleatorio--;
+            }
+            //Salto de línea
+            System.out.println();
+            cantidad++;
+        }
     }
 
     /**
@@ -427,11 +456,23 @@ public class DemoWhileUno {
      *
      */
     public void bucleAnidado03() {
-
+        //Uso el número a mostrar en cada fila como variable de control del bucle principal
+        int numActual = 1;
+        while (numActual <= 6){
+            //Declaro un contador de columnas, para usar como variable de control del bucle interno
+            int contColumnas = 0;
+            while(contColumnas < 10){
+                System.out.printf("%2d", numActual);
+                contColumnas++;
+            }
+            //Salto de línea
+            System.out.println();
+            numActual++;
+        }
     }
 
     /**
-     * Mostrar la siguiente figura  (6 filas y 10 columnas)
+     * Mostrar la siguiente figura  (6 filas y 6 columnas)
      * 1
      * 1 2
      * 1 2 3
@@ -442,7 +483,19 @@ public class DemoWhileUno {
      *
      */
     public void bucleAnidado04() {
-
+        int contFilas = 1;
+        while (contFilas <= 6){
+            //En cada fila, empezamos siempre mostrando el 1 y se incrementa en cada columna
+            int valor = 1;
+            //Cuantas columnas? Para formar el triángulo, tantas columnas COMO LA FILA ACTUAL
+            while(valor <= contFilas){
+                System.out.printf("%2d", valor);
+                valor++;
+            }
+            //Salto de línea para pasar a la siguiente fila
+            System.out.println();
+            contFilas++;
+        }
     }
 
 
@@ -459,6 +512,20 @@ public class DemoWhileUno {
      *
      */
     public void bucleAnidado05(int n) {
+        int filaActual = 1;
+        while(filaActual < n){
+            //En cada fila, empezamos siempre por el valor de la fila Actual, e iteramos hasta que llegue a 0 (excluido)
+            int valorActual = filaActual;
+            while(valorActual > 0){
+                System.out.print(valorActual);
+                valorActual--;
+            }
+            //Rellenamos el sobrante la derecha con espacios. Se tienen que poder "seleccionar" en la salida
+            escribirEspacios(n - filaActual);
+            //Y un salto de línea. Podría ir ya en escribirEspacios, pero aún no sé si se usa en otras funciones
+            System.out.println();
+            filaActual++;
+        }
 
 
     }
@@ -468,7 +535,9 @@ public class DemoWhileUno {
      *
      */
     private void escribirEspacios(int n) {
-
+        for (int i = 0; i < n; i++) {
+            System.out.print(ESPACIO);
+        }
     }
 
     /**
@@ -486,8 +555,7 @@ public class DemoWhileUno {
 
         DemoWhileUno miDemo = new DemoWhileUno();
         //miDemo.contarCifras(123);
-        System.out.println(miDemo.inversoV2(15729));
-
+        miDemo.bucleAnidado05(8);
 
 
     }
