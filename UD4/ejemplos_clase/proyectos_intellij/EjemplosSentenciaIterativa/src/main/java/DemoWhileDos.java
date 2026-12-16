@@ -1,5 +1,4 @@
 import java.text.DecimalFormat;
-import java.util.Random;
 
 /**
  * 
@@ -25,18 +24,7 @@ public class DemoWhileDos
      */
     public void escribirNumeros(int desde, int hasta)
     {
-         //Llevo la cuenta de los números escritos para saltar de línea cuando sea múltiplo de 5
-         int numsEscritos = 0;
-         //Uso el propio parámetro desde como variable de control, y la voy incrementando
-         while(desde <= hasta){
-             System.out.printf("%3d", desde);
-             desde++;
-             //Controlamos si toca salto de línea
-             numsEscritos++;
-             if(numsEscritos % 5 == 0){
-                 System.out.println();
-             }
-         }
+         
 
     }
 
@@ -47,14 +35,7 @@ public class DemoWhileDos
      */
     public void mostrarPares()
     { 
-        int actual = 2;
-        final int objetivo = 50;
-        while(actual <= objetivo){
-            if(actual % 2 == 0){
-                System.out.printf("%d ", actual);
-            }
-            actual++;
-        }
+
     }
 
     /**
@@ -66,35 +47,8 @@ public class DemoWhileDos
      */
     public int generarAleatorios()
     {
-        //En esta clase no hay una instancia de Random como atributo. La genero cuando la necesito
-        Random generador = new Random();
-
-        int numsEscritos = 0;
-        int vecesNum12 = 0;
-
-        while(numsEscritos <= 30){
-            //Entiendo que se excluye el 100. Al gusto de cada uno
-            int aleatorio = generador.nextInt(1, 100);
-            System.out.printf("%3d", aleatorio);
-
-            if(aleatorio == 12){
-                vecesNum12++;
-            }
-
-            if(aleatorio == 99){
-                //Terminamos el bucle. Podría evitarse añadiendo aleatorio != 99 en la condición del while
-                break;
-            }
-
-            //Controlamos si toca salto de línea
-            numsEscritos++;
-            if(numsEscritos % 8 == 0){
-                System.out.println();
-            }
-        }
-
-
-        return vecesNum12;
+       
+         return 0;
 
     }
 
@@ -107,13 +61,8 @@ public class DemoWhileDos
      */
     public double sumarSerie(int n)
     {
-         double sumatorio = 0;
-         int denominadorActual = 1;
-         while(denominadorActual <= n){
-             sumatorio += 1.0/denominadorActual;
-             denominadorActual++;
-         }
-         return sumatorio;
+         
+         return 0;
     }
    
     
@@ -125,22 +74,8 @@ public class DemoWhileDos
      */
     public double sumarSerieConSigno(int n)
     {
-        double sumatorio = 0;
-        int denominadorActual = 1;
-        boolean signoPositivo = true;
-
-        while(denominadorActual <= n){
-            if(signoPositivo){
-                sumatorio += 1.0/denominadorActual;
-            }
-            else{
-                sumatorio -= 1.0/denominadorActual;
-            }
-
-            signoPositivo = !signoPositivo;
-            denominadorActual++;
-        }
-        return sumatorio;
+        
+         return 0;
     }
 
     /**
@@ -150,18 +85,8 @@ public class DemoWhileDos
      */
     public int sumarDivisores(int numero)
     {
-        //No cuento el propio número como divisor (aunque lo es). Empiezo en n/2;
-        int testDivisor = numero/2;
-        int sumaDivisores = 0;
-
-        while(testDivisor >= 1){
-            if(numero % testDivisor == 0){
-                sumaDivisores += testDivisor;
-            }
-            testDivisor--;
-        }
         
-         return sumaDivisores;
+         return 0;
     }
 
     /**
@@ -170,16 +95,8 @@ public class DemoWhileDos
      */
     public int sumarDigitos(int numero)
     {
-        int sumaDigitos = 0;
-        while(numero > 0){
-            //Calculamos cada dígito con el resto entre 10
-            sumaDigitos += numero % 10;
-
-            //Para descartarlo (vamos hacia el final del bucle), dividimos entre 10
-            numero /= 10;
-        }
          
-         return sumaDigitos;
+         return 0;
     }
 
  
@@ -265,32 +182,6 @@ public class DemoWhileDos
     }
 
     static void main(String[] args) {
-        DemoWhileDos demo = new DemoWhileDos();
-
-        //Probados y borrada la llamada a los métodos anteriores.
-
-        /*
-        int veces12 = demo.generarAleatorios();
-        System.out.println("\nSalió el 12: " + veces12);
-        */
-
-
-        /*int n = 3;
-        System.out.printf("Suma serie de n con n = %d: %f", n, demo.sumarSerie(n));
-        System.out.println();
-        System.out.printf("Suma serie con signo de n con n = %d: %f", n, demo.sumarSerieConSigno(n));
-        System.out.println();*/
-
-        /*int n = 12;
-        System.out.printf("Suma de divisores de %d: %d", n, demo.sumarDivisores(n));
-        System.out.println();*/
-
-        int num = 4234;
-        System.out.printf("Suma digitos de %d: %d", num, demo.sumarDigitos(num));
-        System.out.println();
-
-
-
-
+        //TODO añadir aqui el codigo de pruebas: crear instancia y llamar a las funciones
     }
 }
